@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${feeForm.id == null ? 'Add Fee' : 'Edit Fee'})}"></head>
+<body>
+<div class="d-flex">
+    <nav th:replace="~{fragments/layout :: sidebar('fees')}"></nav>
+
+    <main class="content flex-grow-1">
+        <div th:replace="~{fragments/layout :: topbar(${feeForm.id == null ? 'Add Fee' : 'Edit Fee'})}"></div>
+        <div class="p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <div class="card shadow-sm form-card">
+                <div class="card-body">
+                    <form th:action="@{/fees/save}" th:object="${feeForm}" method="post" novalidate="novalidate">
+                        <input type="hidden" th:field="*{id}"/>
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label class="form-label">Student *</label>
+                                <!-- data-rent = the student's room rent, used to fill the amount -->
+                                <select th:field="*{studentId}" id="studentId" class="form-select"
+                                        th:classappend="${#fields.hasErrors('studentId')} ? 'is-invalid'">
+                                    <option th:each="s : ${students}" th:value="${s.id}"
+                                            th:attr="data-rent=${s.room != null ? s.room.monthlyRent : 0}"
+                                            th:text="|${s.rollNo} - ${s.fullName}${s.room != null ? ' (Room ' + s.room.roomNumber + ')' : ' (no room)'}|"></option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{studentId}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Fee Month *</label>
+                                <input type="month" th:field="*{feeMonth}" id="feeMonth" class="form-control"
+                                       th:classappend="${#fields.hasErrors('feeMonth')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{feeMonth}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Amount (Rs) *</label>
+                                <input type="number" th:field="*{amount}" id="amount" class="form-control" min="1" step="500"
+                                       th:classappend="${#fields.hasErrors('amount')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{amount}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Due Date *</label>
+                                <input type="date" th:field="*{dueDate}" id="dueDate" class="form-control"
+                                       th:classappend="${#fields.hasErrors('dueDate')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{dueDate}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Status *</label>
+                                <select th:field="*{status}" id="status" class="form-select">
+                                    <option th:each="st : ${statuses}" th:value="${st}" th:text="${st}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Paid Date</label>
+                                <input type="date" th:field="*{paidDate}" id="paidDate" class="form-control"/>
+                                <div class="form-text">Only for paid fees. Empty = today.</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-save"></i> <span th:text="*{id == null} ? 'Add Fee' : 'Update Fee'">Save</span>
+                            </button>
+                            <a th:href="@{/fees}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:inline="javascript">
+    const isNewFee = /*[[${feeForm.id == null}]]*/ true;
+    const studentSelect = document.getElementById('studentId');
+    const monthInput = document.getElementById('feeMonth');
+    const statusSelect = document.getElementById('status');
+    const paidInput = document.getElementById('paidDate');
+
+    // new fee: amount = the student's room rent
+    studentSelect.addEventListener('change', () => {
+        const rent = Number(studentSelect.selectedOptions[0].dataset.rent);
+        if (isNewFee && rent > 0) document.getElementById('amount').value = rent;
+    });
+
+    // due date = 10th of the selected month
+    monthInput.addEventListener('change', () => {
+        if (monthInput.value) document.getElementById('dueDate').value = monthInput.value + '-10';
+    });
+
+    // paid date is only used when status is Paid
+    function updatePaidDate() {
+        paidInput.disabled = statusSelect.value !== 'Paid';
+        if (paidInput.disabled) paidInput.value = '';
+    }
+    statusSelect.addEventListener('change', updatePaidDate);
+    updatePaidDate();
+
+    if (isNewFee) studentSelect.dispatchEvent(new Event('change'));
+</script>
+</body>
+</html>

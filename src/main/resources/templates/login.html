@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login')}"></head>
+<body class="login-page d-flex align-items-center justify-content-center">
+
+<div class="card login-card shadow">
+    <div class="card-header text-center text-white">
+        <i class="bi bi-building fs-1"></i>
+        <h4 class="mt-2 mb-0">Hostel Management System</h4>
+        <small>Please log in to continue</small>
+    </div>
+    <div class="card-body p-4">
+
+        <!-- Spring Security adds ?error or ?logout to the URL -->
+        <div th:if="${param.error}" class="alert alert-danger py-2">Wrong username or password.</div>
+        <div th:if="${param.logout}" class="alert alert-success py-2">You have been logged out.</div>
+
+        <!-- Spring Security handles POST /login itself; th:action also adds the CSRF token -->
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label fw-semibold">Username</label>
+                <input type="text" id="username" name="username" class="form-control" required="required" autofocus="autofocus"/>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label fw-semibold">Password</label>
+                <input type="password" id="password" name="password" class="form-control" required="required"/>
+            </div>
+            <div class="form-check mb-3">
+                <input type="checkbox" id="showPassword" class="form-check-input"
+                       onclick="document.getElementById('password').type = this.checked ? 'text' : 'password'"/>
+                <label for="showPassword" class="form-check-label">Show password</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

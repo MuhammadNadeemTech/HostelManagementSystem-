@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${studentForm.id == null ? 'Add Student' : 'Edit Student'})}"></head>
+<body>
+<div class="d-flex">
+    <nav th:replace="~{fragments/layout :: sidebar('students')}"></nav>
+
+    <main class="content flex-grow-1">
+        <div th:replace="~{fragments/layout :: topbar(${studentForm.id == null ? 'Add Student' : 'Edit Student'})}"></div>
+        <div class="p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <div class="card shadow-sm form-card">
+                <div class="card-body">
+                    <!-- th:object + th:field bind the inputs to StudentForm -->
+                    <form th:action="@{/students/save}" th:object="${studentForm}" method="post" novalidate="novalidate">
+                        <input type="hidden" th:field="*{id}"/>
+
+                        <h6 class="section-title">Student Information</h6>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Roll No *</label>
+                                <input type="text" th:field="*{rollNo}" class="form-control" placeholder="22L-6501"
+                                       th:classappend="${#fields.hasErrors('rollNo')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{rollNo}"></div>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" th:field="*{fullName}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{fullName}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Gender *</label>
+                                <select th:field="*{gender}" id="gender" class="form-select">
+                                    <option th:each="g : ${genders}" th:value="${g}" th:text="${g}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">CNIC *</label>
+                                <input type="text" th:field="*{cnic}" class="form-control" placeholder="35202-1234567-1"
+                                       maxlength="15" th:classappend="${#fields.hasErrors('cnic')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{cnic}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Department *</label>
+                                <select th:field="*{department}" class="form-select">
+                                    <option th:each="d : ${departments}" th:value="${d}" th:text="${d}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Phone *</label>
+                                <input type="text" th:field="*{phone}" class="form-control" placeholder="0300-1234567"
+                                       maxlength="12" th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{phone}"></div>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Email</label>
+                                <input type="email" th:field="*{email}" class="form-control" placeholder="optional"
+                                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{email}"></div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Address</label>
+                                <input type="text" th:field="*{address}" class="form-control" placeholder="optional"/>
+                            </div>
+                        </div>
+
+                        <h6 class="section-title mt-4">Guardian</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Guardian Name *</label>
+                                <input type="text" th:field="*{guardianName}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('guardianName')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{guardianName}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Guardian Phone *</label>
+                                <input type="text" th:field="*{guardianPhone}" class="form-control" placeholder="0300-1234567"
+                                       maxlength="12" th:classappend="${#fields.hasErrors('guardianPhone')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{guardianPhone}"></div>
+                            </div>
+                        </div>
+
+                        <h6 class="section-title mt-4">Hostel</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Room</label>
+                                <!-- only rooms with a free bed; JavaScript hides rooms of the other gender -->
+                                <select th:field="*{roomId}" id="roomId" class="form-select">
+                                    <option value="">-- No Room --</option>
+                                    <option th:each="r : ${rooms}" th:value="${r.id}" th:attr="data-gender=${r.gender}"
+                                            th:text="|${r.roomNumber}  (${r.blockName}, ${r.roomType}, ${r.available} bed free)|"></option>
+                                </select>
+                                <div class="form-text">Only rooms with a free bed in the student's gender block are shown.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Admission Date *</label>
+                                <input type="date" th:field="*{admissionDate}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('admissionDate')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{admissionDate}"></div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-save"></i> <span th:text="*{id == null} ? 'Add Student' : 'Update Student'">Save</span>
+                            </button>
+                            <a th:href="@{/students}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script>
+    // show only rooms that belong to the selected gender's block
+    const genderSelect = document.getElementById('gender');
+    const roomSelect = document.getElementById('roomId');
+
+    function filterRooms() {
+        const gender = genderSelect.value;
+        for (const option of roomSelect.options) {
+            if (!option.dataset.gender) continue;          // "-- No Room --"
+            const match = option.dataset.gender === gender;
+            option.hidden = !match;
+            if (!match && option.selected) roomSelect.value = '';
+        }
+    }
+
+    genderSelect.addEventListener('change', filterRooms);
+    filterRooms();
+</script>
+</body>
+</html>

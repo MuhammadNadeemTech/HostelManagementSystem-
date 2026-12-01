@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${employeeForm.id == null ? 'Add Employee' : 'Edit Employee'})}"></head>
+<body>
+<div class="d-flex">
+    <nav th:replace="~{fragments/layout :: sidebar('employees')}"></nav>
+
+    <main class="content flex-grow-1">
+        <div th:replace="~{fragments/layout :: topbar(${employeeForm.id == null ? 'Add Employee' : 'Edit Employee'})}"></div>
+        <div class="p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <div class="card shadow-sm form-card">
+                <div class="card-body">
+                    <form th:action="@{/employees/save}" th:object="${employeeForm}" method="post" novalidate="novalidate">
+                        <input type="hidden" th:field="*{id}"/>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" th:field="*{fullName}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{fullName}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">CNIC *</label>
+                                <input type="text" th:field="*{cnic}" class="form-control" placeholder="35202-1234567-1"
+                                       maxlength="15" th:classappend="${#fields.hasErrors('cnic')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{cnic}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone *</label>
+                                <input type="text" th:field="*{phone}" class="form-control" placeholder="0300-1234567"
+                                       maxlength="12" th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{phone}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Designation *</label>
+                                <select th:field="*{designation}" class="form-select">
+                                    <option th:each="d : ${designations}" th:value="${d}" th:text="${d}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Shift *</label>
+                                <select th:field="*{shift}" class="form-select">
+                                    <option th:each="s : ${shifts}" th:value="${s}" th:text="${s}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Block *</label>
+                                <select th:field="*{blockId}" class="form-select">
+                                    <option th:each="b : ${blocks}" th:value="${b.id}" th:text="${b.blockName}"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Salary (Rs) *</label>
+                                <input type="number" th:field="*{salary}" class="form-control" min="10000" max="500000" step="1000"
+                                       th:classappend="${#fields.hasErrors('salary')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{salary}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Joining Date *</label>
+                                <input type="date" th:field="*{joiningDate}" class="form-control"
+                                       th:classappend="${#fields.hasErrors('joiningDate')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{joiningDate}"></div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-save"></i> <span th:text="*{id == null} ? 'Add Employee' : 'Update Employee'">Save</span>
+                            </button>
+                            <a th:href="@{/employees}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

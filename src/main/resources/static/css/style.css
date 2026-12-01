@@ -1,0 +1,92 @@
+/* ============ Hostel Management System - styles ============ */
+:root {
+    --primary: #2f5597;
+    --primary-dark: #203864;
+}
+
+body {
+    background: #f4f6fb;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar {
+    width: 230px;
+    min-height: 100vh;
+    background: var(--primary-dark);
+    position: sticky;
+    top: 0;
+}
+.sidebar-brand {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 22px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.sidebar-link {
+    display: block;
+    color: #d5def0;
+    padding: 13px 22px;
+    text-decoration: none;
+    font-size: 1.02rem;
+}
+.sidebar-link i { margin-right: 8px; }
+.sidebar-link:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.sidebar-link.active { background: var(--primary); color: #fff; border-left: 4px solid #f4b183; }
+
+/* ---------- main area ---------- */
+.content { min-width: 0; }
+.topbar {
+    background: #fff;
+    padding: 16px 28px;
+    border-bottom: 1px solid #e3e7ef;
+}
+.topbar h4 { color: var(--primary); font-weight: 700; }
+
+.search-box { min-width: 300px; }
+.form-card { max-width: 900px; }
+.section-title {
+    color: var(--primary);
+    font-weight: 700;
+    border-bottom: 2px solid #e3e7ef;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+}
+
+/* tables */
+.table thead th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ---------- dashboard cards ---------- */
+.stat-card {
+    position: relative;
+    color: #fff;
+    border-radius: 10px;
+    padding: 18px 22px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+.stat-card h2 { font-weight: 700; margin: 6px 0 0; }
+.stat-card i {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    font-size: 3rem;
+    opacity: 0.25;
+}
+.bg-teal { background: #16a085; }
+.bg-purple { background: #8e44ad; }
+.stat-card.bg-warning { color: #fff; background: #e67e22 !important; }
+
+/* ---------- login page ---------- */
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+.login-card { width: 400px; border: none; border-radius: 12px; overflow: hidden; }
+.login-card .card-header { background: var(--primary); padding: 26px; border: none; }

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${roomForm.id == null ? 'Add Room' : 'Edit Room'})}"></head>
+<body>
+<div class="d-flex">
+    <nav th:replace="~{fragments/layout :: sidebar('rooms')}"></nav>
+
+    <main class="content flex-grow-1">
+        <div th:replace="~{fragments/layout :: topbar(${roomForm.id == null ? 'Add Room' : 'Edit Room'})}"></div>
+        <div class="p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <div class="card shadow-sm form-card">
+                <div class="card-body">
+                    <form th:action="@{/rooms/save}" th:object="${roomForm}" method="post" novalidate="novalidate">
+                        <input type="hidden" th:field="*{id}"/>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Room Number *</label>
+                                <input type="text" th:field="*{roomNumber}" class="form-control" placeholder="A-105"
+                                       th:classappend="${#fields.hasErrors('roomNumber')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{roomNumber}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Block *</label>
+                                <select th:field="*{blockId}" class="form-select"
+                                        th:classappend="${#fields.hasErrors('blockId')} ? 'is-invalid'">
+                                    <option th:each="b : ${blocks}" th:value="${b.id}"
+                                            th:text="|${b.blockName} (${b.gender})|"></option>
+                                </select>
+                                <div class="invalid-feedback" th:errors="*{blockId}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Floor *</label>
+                                <input type="number" th:field="*{floor}" class="form-control" min="0" max="10"
+                                       th:classappend="${#fields.hasErrors('floor')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{floor}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Room Type *</label>
+                                <select th:field="*{roomType}" id="roomType" class="form-select">
+                                    <option th:each="t : ${roomTypes}" th:value="${t}" th:text="${t}"></option>
+                                </select>
+                                <div class="form-text">Capacity: <b id="capacity">2</b> bed(s)</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Monthly Rent (Rs) *</label>
+                                <input type="number" th:field="*{monthlyRent}" id="monthlyRent" class="form-control"
+                                       min="1000" max="100000" step="500"
+                                       th:classappend="${#fields.hasErrors('monthlyRent')} ? 'is-invalid'"/>
+                                <div class="invalid-feedback" th:errors="*{monthlyRent}"></div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-save"></i> <span th:text="*{id == null} ? 'Add Room' : 'Update Room'">Save</span>
+                            </button>
+                            <a th:href="@{/rooms}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:inline="javascript">
+    // room type -> capacity; for a NEW room also suggest the usual rent
+    const isNewRoom = /*[[${roomForm.id == null}]]*/ true;
+    const typeSelect = document.getElementById('roomType');
+    const capacities = { Single: 1, Double: 2, Triple: 3 };
+    const rents = { Single: 15000, Double: 10000, Triple: 8000 };
+
+    function updateRoomType(changedByUser) {
+        document.getElementById('capacity').textContent = capacities[typeSelect.value];
+        if (isNewRoom && changedByUser) {
+            document.getElementById('monthlyRent').value = rents[typeSelect.value];
+        }
+    }
+
+    typeSelect.addEventListener('change', () => updateRoomType(true));
+    updateRoomType(false);
+</script>
+</body>
+</html>

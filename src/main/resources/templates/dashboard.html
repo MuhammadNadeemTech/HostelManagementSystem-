@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div class="d-flex">
+    <nav th:replace="~{fragments/layout :: sidebar('dashboard')}"></nav>
+
+    <main class="content flex-grow-1">
+        <div th:replace="~{fragments/layout :: topbar('Dashboard')}"></div>
+        <div class="p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <!-- summary cards (numbers from stored procedure sp_GetDashboardStats) -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card bg-primary">
+                        <div>Total Students</div>
+                        <h2 th:text="${stats['TotalStudents']}">0</h2>
+                        <i class="bi bi-people"></i>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card bg-teal">
+                        <div>Total Rooms</div>
+                        <h2 th:text="${stats['TotalRooms']}">0</h2>
+                        <i class="bi bi-door-open"></i>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card bg-success">
+                        <div>Available Beds</div>
+                        <h2 th:text="|${stats['AvailableBeds']} / ${stats['TotalBeds']}|">0 / 0</h2>
+                        <i class="bi bi-hospital"></i>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card bg-purple">
+                        <div>Employees</div>
+                        <h2 th:text="${stats['TotalEmployees']}">0</h2>
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card bg-warning">
+                        <div>Unpaid Fees</div>
+                        <h2 th:text="${stats['UnpaidFees']}">0</h2>
+                        <i class="bi bi-receipt"></i>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card bg-danger">
+                        <div>Pending Amount (Rs)</div>
+                        <h2 th:text="${#numbers.formatDecimal(stats['PendingAmount'], 1, 'COMMA', 0, 'POINT')}">0</h2>
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- overdue fees -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0 text-danger">
+                        <i class="bi bi-alarm"></i> Overdue Fees
+                        <span class="badge bg-danger" th:text="${#lists.size(overdueFees)}">0</span>
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                        <tr>
+                            <th>Roll No</th><th>Student</th><th>Room</th><th>Month</th>
+                            <th class="text-end">Amount</th><th>Due Date</th><th>Days Late</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="f : ${overdueFees}">
+                            <td th:text="${f.student.rollNo}"></td>
+                            <td th:text="${f.student.fullName}"></td>
+                            <td th:text="${f.student.room != null} ? ${f.student.room.roomNumber} : '-'"></td>
+                            <td th:text="${#temporals.format(f.feeMonth, 'MMM yyyy')}"></td>
+                            <td class="text-end" th:text="${#numbers.formatDecimal(f.amount, 1, 'COMMA', 0, 'POINT')}"></td>
+                            <td th:text="${#temporals.format(f.dueDate, 'dd-MMM-yyyy')}"></td>
+                            <td>
+                                <span class="badge bg-danger"
+                                      th:text="${f.daysLate} + ' days'"></span>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(overdueFees)}">
+                            <td colspan="7" class="text-center text-muted py-4">No overdue fees. 🎉</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

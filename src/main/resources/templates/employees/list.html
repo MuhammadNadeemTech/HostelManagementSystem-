@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Employees')}"></head>
+<body>
+<div class="d-flex">
+    <nav th:replace="~{fragments/layout :: sidebar('employees')}"></nav>
+
+    <main class="content flex-grow-1">
+        <div th:replace="~{fragments/layout :: topbar('Employees')}"></div>
+        <div class="p-4">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <div class="d-flex justify-content-between mb-3">
+                <form th:action="@{/employees}" method="get" class="d-flex gap-2">
+                    <input type="text" name="q" th:value="${q}" class="form-control search-box"
+                           placeholder="Name, CNIC or phone"/>
+                    <select name="designation" class="form-select" onchange="this.form.submit()">
+                        <option value="" th:selected="${designation == ''}">All Designations</option>
+                        <option th:each="d : ${designations}" th:value="${d}" th:text="${d}"
+                                th:selected="${designation == d}"></option>
+                    </select>
+                    <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+                </form>
+                <a th:href="@{/employees/new}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Add Employee</a>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th>Name</th><th>CNIC</th><th>Phone</th><th>Designation</th><th>Shift</th>
+                            <th>Block</th><th class="text-end">Salary (Rs)</th><th>Joining Date</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="e : ${employees}">
+                            <td class="fw-semibold" th:text="${e.fullName}"></td>
+                            <td th:text="${e.cnic}"></td>
+                            <td th:text="${e.phone}"></td>
+                            <td th:text="${e.designation}"></td>
+                            <td th:text="${e.shift}"></td>
+                            <td th:text="${e.block.blockName}"></td>
+                            <td class="text-end" th:text="${#numbers.formatDecimal(e.salary, 1, 'COMMA', 0, 'POINT')}"></td>
+                            <td th:text="${#temporals.format(e.joiningDate, 'dd-MMM-yyyy')}"></td>
+                            <td class="text-end text-nowrap">
+                                <a th:href="@{/employees/{id}/edit(id=${e.id})}" class="btn btn-sm btn-outline-primary"
+                                   title="Edit"><i class="bi bi-pencil"></i></a>
+                                <form th:action="@{/employees/{id}/delete(id=${e.id})}" method="post" class="d-inline"
+                                      onsubmit="return confirm('Delete this employee?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(employees)}">
+                            <td colspan="9" class="text-center text-muted py-4">No employees found.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-white fw-semibold text-primary">
+                    Total employees: <span th:text="${#lists.size(employees)}">0</span>
+                    &#160;|&#160; Monthly salary: Rs
+                    <span th:text="${#numbers.formatDecimal(totalSalary, 1, 'COMMA', 0, 'POINT')}">0</span>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
