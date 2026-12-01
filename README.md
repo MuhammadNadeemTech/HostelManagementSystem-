@@ -1,4 +1,4 @@
-# 🏠 Hostel Management System (Spring Boot · Thymeleaf · SQL Server)
+# Hostel Management System (Spring Boot · Thymeleaf · SQL Server)
 
 A database-driven **web application** to manage a university hostel:
 **students, rooms, employees and fee records**.
@@ -8,32 +8,32 @@ Built as a **Database Systems** semester project (May 2024) with
 
 ---
 
-## ✨ Features
+## Features
 
-### 🔐 Login and Roles (Spring Security)
+### Login and Roles (Spring Security)
 - Login page with **BCrypt**-hashed passwords
 - **Role-based access**: **Admin** can do everything; a **Warden** cannot open the Employees pages
 - Logout, and an "Access Denied" page for blocked pages
 
-### 📊 Dashboard
+### Dashboard
 - Summary cards: students, rooms, available beds, employees, unpaid fees, pending amount
   (all from **one stored procedure** call)
 - Table of **overdue fees** with days late
 
-### 🎓 Students (CRUD)
+### Students (CRUD)
 - Add, view, edit, delete and search students
 - **Room allocation**: only rooms with a free bed in the student's gender block are shown
 - Validation: roll number (`22L-6501`), CNIC (`35202-1234567-1`), phone (`0300-1234567`), email
 
-### 🛏️ Rooms (CRUD)
+### Rooms (CRUD)
 - Add, view, edit, delete rooms (Single / Double / Triple)
 - Live occupancy from a **SQL view**: occupied beds, free beds, status (Empty / Partially Filled / Full)
 - Filters: all, available, full, empty
 
-### 👷 Employees (CRUD, Admin only)
+### Employees (CRUD, Admin only)
 - Add, view, edit, delete staff, filter by designation, total monthly salary
 
-### 💰 Fees (CRUD)
+### Fees (CRUD)
 - Add, view, edit, delete monthly fee records
 - **Generate fees for a whole month** in one click (stored procedure)
 - **Mark as paid** in one click (stored procedure)
@@ -41,7 +41,7 @@ Built as a **Database Systems** semester project (May 2024) with
 
 ---
 
-## 🧱 Architecture
+## Architecture
 
 ```
 Browser (Thymeleaf pages + Bootstrap)
@@ -65,7 +65,7 @@ SQL Server   →  tables, constraints, views, stored procedures, trigger
 
 ---
 
-## 🗄️ Database Design
+## Database Design
 
 ### ER Diagram (Chen notation)
 ![ER Diagram](docs/ER_Diagram.png)
@@ -98,7 +98,7 @@ not copied into every student row.
 
 ---
 
-## 🛠️ Technologies
+## Technologies
 
 | Part | Technology |
 |---|---|
@@ -112,7 +112,7 @@ not copied into every student row.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 HostelManagementSystem/
@@ -146,7 +146,7 @@ HostelManagementSystem/
 
 ---
 
-## ▶️ How to Run
+## How to Run
 
 ### Requirements
 - **JDK 21**
@@ -198,7 +198,7 @@ mvn test
 
 ---
 
-## 🔒 Good Practices Used
+## Good Practices Used
 - **No SQL injection**: JPA queries and JdbcTemplate use parameters, never string joining
 - **BCrypt** password hashing with Spring Security, **CSRF protection** on every form
 - App connects with its own **least-privilege SQL login**, not `sa`
@@ -208,7 +208,7 @@ mvn test
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 > Run the app, take screenshots, put them in `docs/screenshots/`, and add them here:
 >
@@ -218,6 +218,6 @@ mvn test
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
